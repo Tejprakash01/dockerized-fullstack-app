@@ -1,7 +1,7 @@
 🚀 Dockerized Full-Stack Application
 
-A Dockerized full-stack application with a Node.js frontend and a Python backend, orchestrated using Docker Compose.
-This project demonstrates containerization, service networking, and environment-based configuration — core DevOps concepts.
+A Dockerized full-stack application with a Node.js frontend and a Python Flask backend, orchestrated using Docker Compose.
+This project demonstrates core DevOps concepts such as containerization, service networking, and environment-based configuration.
 
 🧩 Tech Stack
 Frontend
@@ -10,7 +10,7 @@ Node.js (v18)
 
 Express.js
 
-Native fetch API
+Native Fetch API
 
 Backend
 
@@ -45,40 +45,25 @@ aries/
 └── README.md
 
 ⚙️ Architecture Overview
-
-Frontend service
+Frontend Service
 
 Runs on port 3000
 
-Communicates with backend using Docker internal networking
+Sends HTTP requests to the backend using Docker’s internal network
 
-Backend service
+Backend Service
 
 Runs on port 5000
 
-Exposes REST APIs consumed by frontend
+Exposes REST APIs consumed by the frontend
 
 Docker Compose
 
-Builds images
+Builds both images
 
 Creates a shared bridge network
 
-Manages service dependencies
-
-🐳 Docker Compose Services
-services:
-  frontend:
-    build: ./frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
-
-  backend:
-    build: ./backend
-    ports:
-      - "5000:5000"
+Manages service dependencies and startup order
 
 ▶️ How to Run the Project
 Prerequisites
@@ -87,26 +72,36 @@ Docker Desktop installed and running
 
 Git installed
 
-Step 1: Clone the repository
+Step 1: Clone the Repository
 git clone <repository-url>
 cd aries
 
-Step 2: Build & run containers
+Step 2: Build & Run Containers
 docker compose up --build
 
-Step 3: Access the application
+Step 3: Access the Application
 Service	URL
 Frontend	http://localhost:3000
 
 Backend	http://localhost:5000
-🛑 Stop the application
+🛑 Stop the Application
 docker compose down
 
 🔧 Environment Configuration
 
-The frontend uses an environment variable to communicate with the backend:
+The frontend communicates with the backend using an environment variable:
 
-BACKEND_URL=http://backend-host:5000/api
+BACKEND_URL=http://backend:5000/api
 
 
-Docker Compose automatically resolves service names via its internal DNS.
+📌 Key DevOps Concepts Demonstrated
+
+Multi-container application design
+
+Docker image building
+
+Service-to-service networking
+
+Environment-based configuration
+
+Orchestration using Docker Compose.
